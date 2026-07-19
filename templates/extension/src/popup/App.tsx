@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 
-import appIcon from '../images/icon-128.png';
-
 const App = () => {
   const [count, setCount] = useState(0);
   const [activeTabId, setActiveTabId] = useState<number>();
@@ -28,7 +26,7 @@ const App = () => {
     <div className="flex flex-col p-6">
       <div className="flex flex-col w-full gap-8">
         <div className="flex flex-col items-center gap-3">
-          <img src={appIcon} alt="App icon" className="w-32" />
+          <img src="/images/icon-128.png" alt="App icon" className="w-32" />
           <p className="text-xl">Stylish Extension</p>
         </div>
 

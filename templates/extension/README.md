@@ -7,7 +7,7 @@ React based Chrome Extensions
 ### Spec
 
 - Typescript
-- Webpack
+- Vite (with `@stylelish/vite-plugin-ex-girl`)
 - React
 - Tailwind
 - Oxlint
@@ -15,17 +15,28 @@ React based Chrome Extensions
 
 ### Popup
 
-Implemented with `React`
+Implemented with `React`, mounted from the root `index.html` (regular Vite HTML entry)
 
 `src/popup/App.tsx`
 
 ### Content Script
 
+Bundled as a single-file IIFE at `dist/scripts/content.js`
+
 `src/scripts/content.ts`
 
 ### Service worker
 
-`src/scripts/background.ts`
+Bundled as a single-file ESM at `dist/background.js`
+
+`src/service-worker/background.ts`
+
+### Manifest
+
+`src/manifest.json` is the source of truth — entry fields point at TypeScript
+source files, and `@stylelish/vite-plugin-ex-girl` rewrites them to the built
+output paths (`ex` = ex(tension)). `version` is synced from `package.json`.
+Static assets referenced by the manifest (icons) live in `public/`.
 
 ## Get Started
 
@@ -66,4 +77,6 @@ Run the following script to automatically bundle content whenever it changes.
 npm run dev
 ```
 
-After making changes, the popup must be refreshed or reopened
+This runs `vite build --watch` — extensions can't use the Vite dev server, so
+development is rebuild-based. After making changes, refresh the extension on
+`chrome://extensions/` (or just reopen the popup for popup-only changes).
