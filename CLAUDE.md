@@ -13,7 +13,7 @@ Stylish App Kit is a collection of opinionated starter templates for web applica
 - **react-app** - React 19 + Vite 7 SPA
 - **ui-kit** - React component library (Vite library mode, Storybook 10, publishes UMD + ESM)
 - **astro-app** - Astro 5 static site
-- **extension** - Chrome MV3 extension (Webpack 5, separate popup/content/background entries)
+- **extension** - Chrome MV3 extension (Vite 8 + `@stylelish/vite-plugin-ex-girl`, separate popup/content/background entries)
 
 ## Requirements
 
@@ -35,8 +35,8 @@ pnpm format        # Oxfmt across all templates/
 
 | Command           | next-app             | ethereum-dapp | react-app        | ui-kit                        | astro-app    | extension     |
 | ----------------- | -------------------- | ------------- | ---------------- | ----------------------------- | ------------ | ------------- |
-| `pnpm dev`        | Next dev (Turbopack) | Next dev      | Vite dev         | -                             | Astro dev    | Webpack watch |
-| `pnpm build`      | Next build           | Next build    | tsc + Vite build | tsc --noEmit + Vite lib build | Astro build  | Webpack prod  |
+| `pnpm dev`        | Next dev (Turbopack) | Next dev      | Vite dev         | -                             | Astro dev    | Vite build --watch |
+| `pnpm build`      | Next build           | Next build    | tsc + Vite build | tsc --noEmit + Vite lib build | Astro build  | tsc -b + Vite build |
 | `pnpm lint`       | Oxlint               | Oxlint        | Oxlint           | Oxlint                        | Oxlint + ESLint | Oxlint     |
 | `pnpm test`       | Vitest run           | Vitest run    | Vitest run       | Vitest run                    | Vitest run   | -             |
 | `pnpm test:watch` | Vitest watch         | Vitest watch  | Vitest watch     | Vitest watch                  | Vitest watch | -             |
@@ -63,8 +63,8 @@ Templates share no workspace linking or shared packages. Each has its own `node_
 - **Formatting:** Oxfmt with `.oxfmtrc.json`. astro-app additionally uses Prettier for `.astro` files.
 - **TypeScript:** Strict mode, `moduleResolution: "bundler"`, `skipLibCheck: true`
 - **Testing:** Vitest with `globals: true` (no test imports needed) + React Testing Library + jsdom (or happy-dom for ethereum-dapp/astro-app)
-- **Styling:** Tailwind CSS v4 via PostCSS (or `@tailwindcss/vite` plugin in ui-kit)
-- **SVG:** `@svgr/webpack` for importing SVGs as React components (next-app, ethereum-dapp, extension)
+- **Styling:** Tailwind CSS v4 via PostCSS (or `@tailwindcss/vite` plugin in ui-kit, extension)
+- **SVG:** `@svgr/webpack` for importing SVGs as React components (next-app, ethereum-dapp) / `@stylelish/vite-plugin-react-svg` (extension)
 
 ### Git hooks (next-app, ethereum-dapp)
 
@@ -89,7 +89,8 @@ Templates share no workspace linking or shared packages. Each has its own `node_
 
 ### extension specifics
 
-- Three entry points: `src/popup/index.tsx`, `src/scripts/content.ts`, `src/service-worker/background.ts`
-- Manifest at `src/manifest.json`
+- Built with Vite 8 + `@stylelish/vite-plugin-ex-girl`: the main build handles the popup (root `index.html` → `src/popup/index.tsx`), the plugin sub-builds `src/scripts/content.ts` (single-file IIFE → `dist/scripts/content.js`) and `src/service-worker/background.ts` (single-file ESM → `dist/background.js`)
+- Manifest source at `src/manifest.json` — entry fields point at TS source paths and are rewritten to output paths at build time; `version` is synced from `package.json`
+- Manifest-referenced static assets (icons) live in `public/images/`
+- No dev server (`vite build --watch` only — extension pages can't load from a dev server)
 - No test setup configured
-- Uses Babel for production, ts-loader for development
