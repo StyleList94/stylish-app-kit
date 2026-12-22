@@ -12,6 +12,11 @@ const mockData = {
   status: 'OK',
 };
 
+// wagmi's block watcher sends its RPC requests through the same global fetch.
+const countGasTrackerRequests = (requests: Parameters<typeof fetch>[]) =>
+  requests.filter(([input]) => String(input).endsWith('/api/gas-tracker'))
+    .length;
+
 describe('<GasTrackerLoader />', () => {
   beforeEach(() => {
     vi.resetAllMocks();
@@ -26,9 +31,13 @@ describe('<GasTrackerLoader />', () => {
     } as unknown as Response);
     vi.stubGlobal('fetch', fetchMock);
 
-    render(await GasTrackerLoader());
+    const loader = await GasTrackerLoader();
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    render(loader);
+
+    expect(countGasTrackerRequests(fetchMock.mock.calls)).toBe(1);
   });
 
   it('should prefetch data and render component', async () => {
@@ -37,8 +46,12 @@ describe('<GasTrackerLoader />', () => {
     } as unknown as Response);
     vi.stubGlobal('fetch', fetchMock);
 
-    render(await GasTrackerLoader());
+    const loader = await GasTrackerLoader();
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(countGasTrackerRequests(fetchMock.mock.calls)).toBe(1);
+
+    render(loader);
+
+    expect(countGasTrackerRequests(fetchMock.mock.calls)).toBe(2);
   });
 });

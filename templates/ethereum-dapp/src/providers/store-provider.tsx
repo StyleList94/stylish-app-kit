@@ -1,4 +1,4 @@
-import { type ReactNode, createContext, useRef } from 'react';
+import { type ReactNode, createContext, useState } from 'react';
 
 import { createRootStore } from '@/store';
 
@@ -11,11 +11,9 @@ export type StoreApi = ReturnType<typeof createRootStore>;
 export const StoreContext = createContext<StoreApi | undefined>(undefined);
 
 const StoreProvider = ({ children }: Props) => {
-  const storeRef = useRef<StoreApi>(null);
+  const [store] = useState(createRootStore);
 
-  storeRef.current ??= createRootStore();
-
-  return <StoreContext value={storeRef.current}>{children}</StoreContext>;
+  return <StoreContext value={store}>{children}</StoreContext>;
 };
 
 export default StoreProvider;
