@@ -11,7 +11,7 @@ Stylish App Kit is a collection of opinionated starter templates for web applica
 - **next-app** - Next.js 16 + React 19 (App Router, Turbopack)
 - **ethereum-dapp** - Next.js 16 + wagmi v3 + viem (EVM DApp with wallet integration, shadcn/ui)
 - **react-app** - React 19 + Vite 8 SPA
-- **ui-kit** - React component library (Vite library mode, Storybook 10, publishes UMD + ESM)
+- **ui-kit** - React component library (Vite library mode, Storybook 11, publishes UMD + ESM)
 - **astro-app** - Astro 7 static site
 - **extension** - Chrome MV3 extension (Vite 8 + `@stylelish/vite-plugin-ex-girl`, separate popup/content/background entries)
 
