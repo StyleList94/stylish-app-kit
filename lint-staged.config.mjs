@@ -16,8 +16,8 @@ export default {
     return Object.entries(templateFiles).flatMap(([template, fileList]) => {
       const fileArgs = fileList.map((f) => `"${f}"`).join(' ');
       return [
-        `sh -c 'cd templates/${template} && pnpm exec oxfmt --write ${fileArgs}'`,
-        `sh -c 'cd templates/${template} && pnpm exec oxlint --fix ${fileArgs}'`,
+        `sh -c 'cd templates/${template} && pnpm exec oxfmt --write --no-error-on-unmatched-pattern ${fileArgs}'`,
+        `sh -c 'cd templates/${template} && pnpm exec oxlint --fix --no-error-on-unmatched-pattern ${fileArgs}'`,
       ];
     });
   },
@@ -37,7 +37,7 @@ export default {
 
     return Object.entries(templateFiles).map(([template, fileList]) => {
       const fileArgs = fileList.map((f) => `"${f}"`).join(' ');
-      return `sh -c 'cd templates/${template} && pnpm exec oxfmt --write ${fileArgs}'`;
+      return `sh -c 'cd templates/${template} && pnpm exec oxfmt --write --no-error-on-unmatched-pattern ${fileArgs}'`;
     });
   },
 };

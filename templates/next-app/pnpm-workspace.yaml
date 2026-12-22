@@ -3,3 +3,5 @@ allowBuilds:
 overrides:
   '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
+  css-what: ^8.1.0
+  'minimatch@^10': ^11.0.8
