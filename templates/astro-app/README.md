@@ -4,9 +4,9 @@ Create stylish app with Astro
 
 ## Features
 
-- 🚀 Astro v5
+- 🚀 Astro v7
 - 🌙 Dark/Light theme support
-- 💅 Linting with Oxlint + ESLint (.astro), formatting with Oxfmt + Prettier (.astro)
+- 💅 Linting with Oxlint + ESLint (.astro), formatting with Oxfmt
 - 🧪 Unit test with Vitest
 
 ## Project Structure

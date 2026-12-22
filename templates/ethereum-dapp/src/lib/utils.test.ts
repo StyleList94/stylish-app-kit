@@ -50,9 +50,9 @@ describe('cn', () => {
     expect(result).toBe('btn btn-primary');
   });
 
-  it('removes duplicate class names using tailwind-merge', () => {
+  it('keeps only the last of conflicting classes', () => {
     const result = cn('p-4', 'p-2');
-    expect(result).toBe('p-2'); // tailwind-merge should keep only the last class
+    expect(result).toBe('p-2');
   });
 
   it('handles empty and undefined values correctly', () => {

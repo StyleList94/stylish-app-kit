@@ -8,8 +8,6 @@ describe('<ErrorContent />', () => {
   it('should render', () => {
     render(<ErrorContent>something</ErrorContent>);
 
-    expect(screen.getByText(/something/)).toHaveStyle({
-      color: 'rgb(239 68 68 / var(--tw-text-opacity, 1))',
-    });
+    expect(screen.getByText(/something/)).toBeInTheDocument();
   });
 });

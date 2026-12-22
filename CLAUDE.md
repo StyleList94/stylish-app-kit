@@ -10,15 +10,15 @@ Stylish App Kit is a collection of opinionated starter templates for web applica
 
 - **next-app** - Next.js 16 + React 19 (App Router, Turbopack)
 - **ethereum-dapp** - Next.js 16 + wagmi v3 + viem (EVM DApp with wallet integration, shadcn/ui)
-- **react-app** - React 19 + Vite 7 SPA
-- **ui-kit** - React component library (Vite library mode, Storybook 10, publishes UMD + ESM)
-- **astro-app** - Astro 5 static site
+- **react-app** - React 19 + Vite 8 SPA
+- **ui-kit** - React component library (Vite library mode, Storybook 11, publishes UMD + ESM)
+- **astro-app** - Astro 7 static site
 - **extension** - Chrome MV3 extension (Vite 8 + `@stylelish/vite-plugin-ex-girl`, separate popup/content/background entries)
 
 ## Requirements
 
-- Node >= 20.19.0
-- pnpm >= 9.0.0 (`packageManager` field in root package.json)
+- Node >= 22.23.4
+- pnpm >= 11.0.0 (`packageManager` field in root package.json)
 
 ## Commands
 
@@ -60,7 +60,7 @@ Templates share no workspace linking or shared packages. Each has its own `node_
 
 - **Import alias:** `@/*` maps to `./src/*` (or `./lib/*` in ui-kit)
 - **Linting:** Oxlint with `.oxlintrc.json` (native + JS plugin rules). astro-app additionally uses ESLint for `.astro` files.
-- **Formatting:** Oxfmt with `.oxfmtrc.json`. astro-app additionally uses Prettier for `.astro` files.
+- **Formatting:** Oxfmt with `.oxfmtrc.json`.
 - **TypeScript:** Strict mode, `moduleResolution: "bundler"`, `skipLibCheck: true`
 - **Testing:** Vitest with `globals: true` (no test imports needed) + React Testing Library + jsdom (or happy-dom for ethereum-dapp/astro-app)
 - **Styling:** Tailwind CSS v4 via PostCSS (or `@tailwindcss/vite` plugin in ui-kit, extension)
