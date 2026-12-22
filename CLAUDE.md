@@ -18,7 +18,7 @@ Stylish App Kit is a collection of opinionated starter templates for web applica
 ## Requirements
 
 - Node >= 22.23.4
-- pnpm >= 11.0.0 (`packageManager` field in root package.json)
+- pnpm >= 12.0.0 (`packageManager` field in root package.json)
 
 ## Commands
 
