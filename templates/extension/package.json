@@ -19,7 +19,7 @@
     "@stylelish/vite-plugin-ex-girl": "^1.0.0",
     "@stylelish/vite-plugin-react-svg": "^2.0.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
