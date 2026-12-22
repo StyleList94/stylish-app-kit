@@ -1,8 +1,5 @@
 import type { Abi } from 'viem';
 
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
 import { BigNumber } from 'bignumber.js';
 
 export const shortenAddress = (account: string) =>
@@ -11,9 +8,7 @@ export const shortenAddress = (account: string) =>
 export const replacer = (_key: string, value: unknown) =>
   typeof value === 'bigint' ? value.toString() : value;
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+export { cn } from 'cn';
 
 export function parseAbiFileToJSON(file: File) {
   return new Promise((resolve: (value: Abi) => void, reject) => {
