@@ -38,6 +38,8 @@ export default defineConfig(
       'astro/prefer-class-list-directive': 'warn',
       'import/prefer-default-export': 'off',
       'import/namespace': 'off',
+      // eslint-plugin-import crashes here on ESLint 10; oxlint checks the order.
+      'import/order': 'off',
     },
   },
 );
